@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MyEvelin">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MyEvelin</title>
+<meta name="claude:search" content="MyEvelin. Boceto de una app para iOS con un álbum de poemas para Evelin. Tiene saludo según la hora, lista de poemas y cuenta regresiva de cumpleaños, en bento de liquid glass sobre un fondo fijo de colores pastel.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--base:#fff;--ink:#3b2452;--soft:#6d5685;--glass:rgba(255,255,255,.3);--edge:rgba(255,255,255,.9);--a:#ff9ecb;--b:#9fd8ff;--c:#c7a6ff;--d:#ffd28f;--e:#a6f0cf}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--base:#231533;--ink:#fff1fb;--soft:#d5c2e8;--glass:rgba(255,255,255,.1);--edge:rgba(255,255,255,.22);--a:#a8467a;--b:#2f6590;--c:#6a48a8;--d:#94602f;--e:#2c7a5c}}
+:root[data-theme=dark]{color-scheme:dark;--base:#231533;--ink:#fff1fb;--soft:#d5c2e8;--glass:rgba(255,255,255,.1);--edge:rgba(255,255,255,.22);--a:#a8467a;--b:#2f6590;--c:#6a48a8;--d:#94602f;--e:#2c7a5c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;font-family:Figtree,system-ui,sans-serif;color:var(--ink);
+background:radial-gradient(130% 40% at 10% 0,var(--a) 40%,transparent 75%),radial-gradient(90% 35% at 100% 16%,var(--a),transparent 70%),radial-gradient(80% 26% at 0 46%,var(--b),transparent 75%),radial-gradient(75% 18% at 85% 52%,var(--base),transparent 70%),radial-gradient(90% 24% at 90% 66%,var(--b),transparent 70%),radial-gradient(80% 16% at 15% 70%,var(--base),transparent 70%),linear-gradient(172deg,var(--a) 0,var(--b) 44%,var(--base) 78%);background-attachment:fixed}
+html{min-height:100%}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;mix-blend-mode:overlay;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{max-width:420px;margin:auto;padding:28px 16px 40px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+header,h2{grid-column:1/-1}
+h1{font:400 2.4rem/1.1 "Young Serif",Georgia,serif;margin:0 0 6px}
+h2{font:400 1.25rem "Young Serif",Georgia,serif;margin:14px 4px 0}
+header p{margin:0;font-size:1.15rem;color:var(--soft)}
+.g{position:relative;isolation:isolate;border:0;border-radius:36px;padding:20px;background:linear-gradient(135deg,var(--glass),transparent 42%,transparent 65%,var(--glass));backdrop-filter:blur(6px) saturate(2.2) brightness(1.08);-webkit-backdrop-filter:blur(6px) saturate(2.2) brightness(1.08);box-shadow:inset 2px 2px 1px -1px var(--edge),inset -2px -2px 1px -1px var(--edge),inset 0 0 24px var(--glass),0 16px 34px rgba(130,70,160,.2);transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+.g::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(190px circle at var(--x,20%) var(--y,0%),var(--glass),transparent 70%)}
+button.g:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){.g{transition:none}}
+.cuenta{grid-column:1/-1;text-align:center}
+.cuenta b{font:400 5rem/1.1 "Young Serif",Georgia,serif}
+.hms{display:flex;gap:8px;margin-top:12px}
+.hms[hidden]{display:none}
+.hms div{flex:1;padding:10px 0;border-radius:20px;background:var(--glass);box-shadow:inset 1px 1px 1px var(--edge),inset -1px -1px 1px var(--edge)}
+.hms strong{display:block;font:400 1.8rem "Young Serif",Georgia,serif;font-variant-numeric:tabular-nums}
+.poema::after{content:"";position:absolute;inset:5px 16px auto;height:32%;border-radius:99px;pointer-events:none;background:linear-gradient(var(--glass),transparent)}
+.g span{color:var(--soft);font-size:.9rem}
+.mini b{display:block;font:400 2rem "Young Serif",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;text-align:left}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.poema{min-height:140px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.poema strong{font:400 1.2rem/1.2 "Young Serif",Georgia,serif}
+.ancho{grid-column:1/-1;min-height:110px}
+dialog{width:min(92vw,390px);border:0;border-radius:40px;padding:28px;color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--base) 75%,transparent),color-mix(in srgb,var(--base) 45%,transparent) 50%,color-mix(in srgb,var(--base) 68%,transparent));backdrop-filter:blur(18px) saturate(2.2);-webkit-backdrop-filter:blur(18px) saturate(2.2);box-shadow:inset 2px 2px 1px -1px var(--edge),inset -2px -2px 1px -1px var(--edge),0 20px 50px rgba(60,20,90,.3)}
+dialog::backdrop{background:rgba(50,20,70,.35);backdrop-filter:blur(8px)}
+dialog h3{font:400 1.7rem "Young Serif",Georgia,serif;margin:0 0 16px}
+dialog p{white-space:pre-line;line-height:1.8;font-size:1.08rem}
+dialog button{width:100%;text-align:center;padding:12px;border-radius:99px;border:0;background:var(--a);font-weight:600}
+body{background:var(--base)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(at 0 0,var(--a),transparent 45%),radial-gradient(at 100% 12%,var(--b),transparent 42%),radial-gradient(at 20% 58%,var(--d),transparent 36%),radial-gradient(at 90% 70%,var(--c),transparent 46%),radial-gradient(at 25% 100%,var(--e),transparent 45%),var(--base)}
+#mar{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none}
+.gl .g{backdrop-filter:none;-webkit-backdrop-filter:none}
+main{max-width:460px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+h1{font-size:clamp(1.9rem,9.6vw,2.6rem)}
+.cuenta b{font-size:clamp(3.6rem,20vw,5.5rem)}
+.hms strong{font-size:clamp(1.4rem,7.4vw,1.9rem)}
+.g>canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;z-index:-2;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="mar" aria-hidden="true"></canvas>
+<main>
+<header><h1 id="saludo">Hola, Evelin</h1><p>¿Qué quieres leer hoy?</p></header>
+<section class="g cuenta"><span>Faltan para tu cumpleaños</span><div><b id="dias"></b><br><span id="unidad"></span></div><div class="hms" id="hms"><div><strong id="hh">00</strong><span>horas</span></div><div><strong id="mm">00</strong><span>minutos</span></div><div><strong id="ss">00</strong><span>segundos</span></div></div></section>
+<section class="g mini"><span>Vas a cumplir</span><b id="edad"></b></section>
+<section class="g mini"><span>Se celebra el</span><b>28 ene</b></section>
+<h2>Tus poemas</h2>
+<div id="lista" style="display:contents"></div>
+</main>
+<dialog id="lector"><h3 id="titulo"></h3><p id="texto"></p><form method="dialog"><button>Cerrar</button></form></dialog>
+<script>
+const poemas=[
+["Tu nombre en la mañana","Para despertar","Amanece despacio en la ventana\ny antes que el sol, antes que el ruido,\nllega tu nombre, Evelin,\na encender lo que estaba dormido."],
+["Café de las cinco","Para una pausa","Se enfría el café sobre la mesa\nmientras te pienso sin medida;\nhay tardes que no pesan nada\nsi caben en ellas tu risa."],
+["Luna de bolsillo","Para antes de dormir","Guardé un pedazo de la luna\npor si la noche se hace larga:\nponlo debajo de tu almohada\ny sueña sin ninguna carga."],
+["Enero","Para tu cumpleaños","Enero llega con las manos frías\npero trae un día distinto:\nel veintiocho huele a fiesta\nporque ese día llegaste al mundo."]];
+const $=id=>document.getElementById(id);
+poemas.forEach(([t,m,txt],i)=>{
+ const b=document.createElement('button');b.className='g poema'+(i%3==0?' ancho':'');
+ b.innerHTML='<strong></strong><span></span>';b.firstChild.textContent=t;b.lastChild.textContent=m;
+ b.onclick=()=>{$('titulo').textContent=t;$('texto').textContent=txt;$('lector').showModal()};
+ $('lista').append(b);
+});
+function reloj(){
+ const n=new Date(),h=n.getHours();
+ $('saludo').textContent=(h>=5&&h<12?'Buenos días':h>=12&&h<19?'Buenas tardes':'Buenas noches')+', Evelin';
+ let y=n.getFullYear();if(n>=new Date(y,0,29))y++;
+ const fiesta=n.getMonth()===0&&n.getDate()===28;
+ const s=Math.max(0,Math.floor((new Date(y,0,28)-n)/1000)),f=Math.floor(s/86400),dos=v=>String(v).padStart(2,'0');
+ $('dias').textContent=fiesta?'🎂':f;
+ $('unidad').textContent=fiesta?'¡Feliz cumpleaños!':f===1?'día':'días';
+ $('hms').hidden=fiesta;
+ $('hh').textContent=dos(Math.floor(s%86400/3600));
+ $('mm').textContent=dos(Math.floor(s%3600/60));
+ $('ss').textContent=dos(s%60);
+ $('edad').textContent=(y-1998)+' años';
+}
+reloj();setInterval(reloj,1000);
+document.querySelectorAll('.g').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')}));
+</script>
+<script>
+(()=>{
+const bg=document.getElementById('mar'),glc=document.createElement('canvas'),gl=glc.getContext('webgl');if(!gl)return;
+const vs='attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}';
+const fs=`precision highp float;
+uniform vec2 res,org,size;uniform float dpr,H,vidrio;uniform vec3 A,B,C,D,E,G,F;
+vec3 capa(vec3 c,vec3 color,vec2 p,vec2 o,float fin){
+ float t=distance(p,o*res)/length(max(o,1.-o)*res);
+ return mix(c,color,clamp(1.-t/fin,0.,1.));}
+vec3 mar(vec2 p){
+ vec3 c=capa(C,E,p,vec2(.25,1.),.45);
+ c=capa(c,G,p,vec2(.9,.7),.46);
+ c=capa(c,D,p,vec2(.2,.58),.36);
+ c=capa(c,B,p,vec2(1.,.12),.42);
+ return capa(c,A,p,vec2(0.),.45);}
+void main(){
+ vec2 l=vec2(gl_FragCoord.x,H-gl_FragCoord.y)/dpr,p=org+l;
+ vec3 col=mar(p);
+ if(vidrio>.5){
+  vec2 h=size*.5,m=l-h,q=abs(m)-h+36.;
+  float d=length(max(q,0.))+min(max(q.x,q.y),0.)-36.;
+  vec2 g=max(q.x,q.y)>0.?normalize(max(q,0.)+.0001):(q.x>q.y?vec2(1.,0.):vec2(0.,1.));
+  g*=sign(m);
+  float e=1.-clamp(-d/34.,0.,1.);
+  vec2 s=p-m*.07,off=-g*e*e*48.;
+  col=vec3(mar(s+off*1.14).r,mar(s+off).g,mar(s+off*.86).b);
+  col=mix(col,F,.13+.55*smoothstep(-2.5,0.,d));
+ }
+ gl_FragColor=vec4(col,1.);}`;
+const pr=gl.createProgram();
+[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].forEach(([t,src])=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(pr,s)});
+gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const U=k=>gl.getUniformLocation(pr,k);
+const rgb=k=>{let h=getComputedStyle(document.documentElement).getPropertyValue(k).trim().slice(1);if(h.length===3)h=h.replace(/./g,'$&$&');return [0,2,4].map(i=>parseInt(h.substr(i,2),16)/255)};
+const cartas=[...document.querySelectorAll('.g')].map(el=>{const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');el.prepend(c);return {el,c,clave:''}});
+function dibujar(destino,x,y,w,h,dpr,vidrio){
+ const W=Math.round(w*dpr),H=Math.round(h*dpr);if(!W||!H)return;
+ if(glc.width<W||glc.height<H){glc.width=Math.max(glc.width,W);glc.height=Math.max(glc.height,H)}
+ gl.viewport(0,0,W,H);
+ gl.uniform2f(U('org'),x,y);gl.uniform2f(U('size'),w,h);gl.uniform1f(U('H'),H);gl.uniform1f(U('vidrio'),vidrio);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ if(destino.width!==W||destino.height!==H){destino.width=W;destino.height=H}
+ destino.getContext('2d').drawImage(glc,0,glc.height-H,W,H,0,0,W,H);
+}
+document.documentElement.classList.add('gl');
+let fondo='';
+(function pintar(){
+ const dpr=Math.min(devicePixelRatio||1,1.5),b=bg.getBoundingClientRect(),C=rgb('--base');
+ const base=[dpr,b.width,b.height,C].join();
+ gl.uniform2f(U('res'),b.width,b.height);gl.uniform1f(U('dpr'),dpr);
+ gl.uniform3fv(U('A'),rgb('--a'));gl.uniform3fv(U('B'),rgb('--b'));gl.uniform3fv(U('C'),C);
+ gl.uniform3fv(U('G'),rgb('--c'));gl.uniform3fv(U('D'),rgb('--d'));gl.uniform3fv(U('E'),rgb('--e'));
+ gl.uniform3fv(U('F'),C[0]>.5?[1,1,1]:[.5,.68,.92]);
+ if(base!==fondo){fondo=base;dibujar(bg,0,0,b.width,b.height,dpr,0)}
+ cartas.forEach(k=>{
+  const r=k.el.getBoundingClientRect();
+  if(r.bottom<-100||r.top>b.height+100)return;
+  const x=r.left-b.left,y=r.top-b.top,w=k.el.offsetWidth,h=k.el.offsetHeight,clave=[base,x,y,w,h].join();
+  if(clave!==k.clave){k.clave=clave;dibujar(k.c,x,y,w,h,dpr,1)}
+ });
+ requestAnimationFrame(pintar);
+})();
+})();
+</script>
+</body>
+</html>
