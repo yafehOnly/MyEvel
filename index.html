@@ -116,7 +116,12 @@ vec3 mar(vec2 p){
  c=capa(c,G,p,vec2(.9,.7),.46);
  c=capa(c,D,p,vec2(.2,.58),.36);
  c=capa(c,B,p,vec2(1.,.12),.42);
- return capa(c,A,p,vec2(0.),.45);}
+ c=capa(c,A,p,vec2(0.),.45);
+ float o=sin(p.y*.11+2.6*sin(p.x*.022+p.y*.007));
+ c=mix(c,F,.6*smoothstep(.72,.98,o));
+ vec2 k=p/92.;k.x+=.5*mod(floor(k.y),2.);
+ float r=length(fract(k)-.5);
+ return mix(c,F,.8*smoothstep(.045,.01,abs(r-.24)));}
 void main(){
  vec2 l=vec2(gl_FragCoord.x,H-gl_FragCoord.y)/dpr,p=org+l;
  vec3 col=mar(p);
